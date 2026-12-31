@@ -1,0 +1,152 @@
+{
+  "synthetic_only": true,
+  "real_world_accuracy_claimed": false,
+  "forecast_used_as_confirmed_capacity": false,
+  "disclaimer": "All metrics are computed strictly on synthetic demonstration data (180-day simulated dataset, 50 hospitals) and do NOT represent real-world clinical or hospital forecasting accuracy.",
+  "targets": {
+    "general_beds": {
+      "rows": 35850,
+      "hospitals_covered": 50,
+      "all_50_hospitals_covered": true,
+      "null_counts": {
+        "actual": 0,
+        "predicted": 0,
+        "baseline_predicted": 0
+      },
+      "has_inf": false,
+      "negative_prediction_count": 0,
+      "all_synthetic_flagged": true,
+      "model_metrics": {
+        "mae": 1.235966,
+        "rmse": 1.726547,
+        "r2": 0.999473
+      },
+      "baseline_metrics": {
+        "mae": 1.216039,
+        "rmse": 1.757907,
+        "r2": 0.999454
+      },
+      "beats_baseline_mae": false,
+      "beats_baseline_rmse": true,
+      "mae_improvement_pct": -1.639
+    },
+    "icu_beds": {
+      "rows": 35850,
+      "hospitals_covered": 50,
+      "all_50_hospitals_covered": true,
+      "null_counts": {
+        "actual": 0,
+        "predicted": 0,
+        "baseline_predicted": 0
+      },
+      "has_inf": false,
+      "negative_prediction_count": 0,
+      "all_synthetic_flagged": true,
+      "model_metrics": {
+        "mae": 0.170551,
+        "rmse": 0.316541,
+        "r2": 0.998885
+      },
+      "baseline_metrics": {
+        "mae": 0.120056,
+        "rmse": 0.346652,
+        "r2": 0.998663
+      },
+      "beats_baseline_mae": false,
+      "beats_baseline_rmse": true,
+      "mae_improvement_pct": -42.06
+    },
+    "emergency_demand": {
+      "rows": 35850,
+      "hospitals_covered": 50,
+      "all_50_hospitals_covered": true,
+      "null_counts": {
+        "actual": 0,
+        "predicted": 0,
+        "baseline_predicted": 0
+      },
+      "has_inf": false,
+      "negative_prediction_count": 0,
+      "all_synthetic_flagged": true,
+      "model_metrics": {
+        "mae": 2.849665,
+        "rmse": 3.704153,
+        "r2": 0.792816
+      },
+      "baseline_metrics": {
+        "mae": 3.126248,
+        "rmse": 4.087552,
+        "r2": 0.747708
+      },
+      "beats_baseline_mae": true,
+      "beats_baseline_rmse": true,
+      "mae_improvement_pct": 8.847
+    }
+  },
+  "live_inference_check": {
+    "as_of_timestamp_utc": "2025-06-29T20:00:00Z",
+    "feature_count": 35,
+    "exact_35_features_ordered": true,
+    "feature_null_count": 0,
+    "prediction_hospital_count": 50,
+    "deterministic_repeated_predictions": true,
+    "all_predictions_finite": true,
+    "models_loaded": [
+      {
+        "model_name": "general_beds",
+        "target_column": "target_general_beds_t_plus_3",
+        "artifact_path": "C:\\Users\\merwi\\OneDrive\\Desktop\\mediflow\\mediflow_output\\models\\general_beds_xgboost_pipeline.joblib",
+        "test_cutoff_utc": "2025-05-31 00:00:00+00:00",
+        "feature_count": 35,
+        "synthetic_only": true,
+        "selected_hyperparameters": {
+          "n_estimators": 400,
+          "max_depth": 6,
+          "learning_rate": 0.03,
+          "subsample": 0.9,
+          "colsample_bytree": 0.9,
+          "reg_lambda": 1.0
+        }
+      },
+      {
+        "model_name": "icu_beds",
+        "target_column": "target_icu_beds_t_plus_3",
+        "artifact_path": "C:\\Users\\merwi\\OneDrive\\Desktop\\mediflow\\mediflow_output\\models\\icu_beds_xgboost_pipeline.joblib",
+        "test_cutoff_utc": "2025-05-31 00:00:00+00:00",
+        "feature_count": 35,
+        "synthetic_only": true,
+        "selected_hyperparameters": {
+          "n_estimators": 250,
+          "max_depth": 4,
+          "learning_rate": 0.05,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "reg_lambda": 1.0
+        }
+      },
+      {
+        "model_name": "emergency_demand",
+        "target_column": "target_emergency_next_3h",
+        "artifact_path": "C:\\Users\\merwi\\OneDrive\\Desktop\\mediflow\\mediflow_output\\models\\emergency_demand_xgboost_pipeline.joblib",
+        "test_cutoff_utc": "2025-05-31 00:00:00+00:00",
+        "feature_count": 35,
+        "synthetic_only": true,
+        "selected_hyperparameters": {
+          "n_estimators": 250,
+          "max_depth": 6,
+          "learning_rate": 0.05,
+          "subsample": 0.85,
+          "colsample_bytree": 0.85,
+          "reg_lambda": 3.0
+        }
+      }
+    ]
+  },
+  "serialization_warnings": [
+    "InconsistentVersionWarning: Trying to unpickle estimator OneHotEncoder from version 1.9.1 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "InconsistentVersionWarning: Trying to unpickle estimator FunctionTransformer from version 1.9.1 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "InconsistentVersionWarning: Trying to unpickle estimator ColumnTransformer from version 1.9.1 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations",
+    "UserWarning: [22:46:10] WARNING: C:\\actions-runner\\_work\\xgboost\\xgboost\\src\\gbm\\../common/error_msg.h:89: If you are loading a serialized model (like pickle in Python, RDS in R) or\nconfiguration generated by an older version of XGBoost, please export the model by calling\n`Booster.save_model` from that version first, then load it back in current version. See:\n\n    https://xgboost.readthedocs.io/en/stable/tutorials/saving_model.html\n\nfor more details about differences between saving model and serializing.\n",
+    "InconsistentVersionWarning: Trying to unpickle estimator Pipeline from version 1.9.1 when using version 1.7.2. This might lead to breaking code or invalid results. Use at your own risk. For more info please refer to:\nhttps://scikit-learn.org/stable/model_persistence.html#security-maintainability-limitations"
+  ]
+}
